@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>geography_high_school｜地理ゲーム目次</title>
+<title>高校地理｜動画とゲームの学習目次</title>
+<meta name="description" content="高２地理の学習目次。南アジアの音声付き地図動画と213問のゲーム、中国・朝鮮半島・ロシア・ヨーロッパ・北アメリカの教材。">
 <style>
 :root {
   --bg:#f6f7fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
@@ -85,138 +86,186 @@ footer { text-align:center; color:var(--muted); font-size:13px; padding:18px 10p
   header { padding-top:24px; }
   .card { min-height:140px; }
 }
+
+.region-nav { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:20px auto 0; }
+.region-nav a { border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:8px 14px; text-decoration:none; color:#334155; font-size:14px; font-weight:700; }
+a:focus-visible, summary:focus-visible { outline:3px solid #d97706; outline-offset:4px; }
+html { scroll-behavior:smooth; scroll-padding-top:20px; }
+.current-unit { background:#edf6f2; border:1px solid #c1ded3; border-radius:24px; padding:24px; }
+.eyebrow { font-size:13px; font-weight:800; color:#146353; letter-spacing:.05em; }
+.current-unit h2 { font-size:clamp(24px,5vw,34px); margin:9px 0; }
+.unit-intro { color:#49655b; line-height:1.8; margin:0 0 20px; }
+.study-steps { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.lesson-card { display:flex; flex-direction:column; border:1px solid #d6e4dd; background:#fff; border-radius:18px; overflow:hidden; }
+.lesson-card img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; }
+.game-art { aspect-ratio:16/9; background:#214c47; color:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+.game-art strong { font-size:clamp(52px,8vw,82px); line-height:1.15; }
+.game-art span { margin-top:12px; font-size:16px; letter-spacing:.12em; }
+.lesson-body { padding:22px; flex:1; display:flex; flex-direction:column; }
+.step-label { color:#176f65; font-size:12px; font-weight:800; }
+.lesson-body h3 { font-size:22px; margin:9px 0; }
+.lesson-body p { color:#576960; font-size:14px; line-height:1.8; margin:0 0 20px; flex:1; }
+.lesson-button { display:block; background:#176f65; color:#fff; text-decoration:none; border-radius:10px; padding:13px 16px; text-align:center; font-weight:800; }
+.lesson-button:hover { background:#10564d; }
+.study-note { color:#3f6052; font-size:14px; line-height:1.8; margin:18px 0 0; }
+.current-unit details { border-top:1px solid #c1ded3; margin-top:16px; padding-top:14px; font-size:14px; line-height:1.8; }
+.current-unit summary { cursor:pointer; font-weight:700; }
+.current-unit details p { margin:10px 0 0; }
+.section-title.asia { border-left-color:#c57524; }
+.section-title.russia { border-left-color:#7c3aed; }
+.card.asia::after { background:#fff5e8; }
+.asia .num { background:#b96715; }
+.section-title { scroll-margin-top:20px; }
+@media (max-width:600px) {
+  .study-steps { grid-template-columns:1fr; }
+  .current-unit { padding:16px; }
+  .lesson-body { padding:18px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card { transition:none; } }
 </style>
 </head>
 <body>
 <header>
   <div class="site-label">geography_high_school</div>
-  <h1>地理・中間テスト対策</h1>
-  <p class="subtitle">ヨーロッパと北アメリカの復習ゲーム目次です。ボタン表示は日本語、リンク先は Nocci-lab の GitHub Pages URL にしてあります。</p>
+  <h1>高校地理の学習室</h1>
+  <p class="subtitle">地図で理解して、ゲームで覚える。地域を選んで、テスト範囲をひとつずつ復習しよう。</p>
+  <nav class="region-nav" aria-label="地域を選ぶ">
+    <a href="#south-asia">南アジア</a><a href="#east-asia">中国・朝鮮半島</a><a href="#russia">ロシア</a><a href="#europe">ヨーロッパ</a><a href="#north-america">北アメリカ</a>
+  </nav>
 </header>
 
 <main>
-  <section class="notice">
-    リンク先は <strong>https://nocci-lab.github.io/geography_high_school/</strong> を使っています。<br>
-    このファイルを <strong>index.html</strong> という名前で、リポジトリの一番上にアップロードしてください。
+  <section class="current-unit" id="south-asia" aria-labelledby="south-asia-title">
+    <div class="eyebrow">今回のテスト範囲 ｜ 高２・後期中間</div>
+    <h2 id="south-asia-title">南アジア ― インドと周辺の国々</h2>
+    <p class="unit-intro">プリント７枚の内容を、国と地形・農業・工業・人口・歴史・宗教・文化まで。<br>まず動画でつながりを理解してから、ゲームに挑戦しよう。</p>
+    <div class="study-steps">
+      <article class="lesson-card">
+        <img src="lesson-poster.jpg" alt="南アジアの地図を使った音声付き授業" width="1280" height="720">
+        <div class="lesson-body"><div class="step-label">STEP 01 ／ まず理解する</div><h3>地図の動画で学ぶ</h3><p>自然な日本語の音声付き・約16分半。７つの章から選んで再生でき、再生速度も調整できます。</p><a class="lesson-button" href="South_Asia_Map_Lesson.html">動画の授業を始める →</a></div>
+      </article>
+      <article class="lesson-card">
+        <div class="game-art" aria-hidden="true"><strong>213問</strong><span>４択・入力・地図・復習</span></div>
+        <div class="lesson-body"><div class="step-label">STEP 02 ／ 思い出して定着させる</div><h3>南アジアの学習ゲーム</h3><p>全９単元。４択で確認したら入力に挑戦。苦手問題の復習や模擬テストで、覚えた内容を確かめよう。</p><a class="lesson-button" href="South_Asia_Geography_Midterm.html">学習ゲームを始める →</a></div>
+      </article>
+    </div>
+    <p class="study-note"><strong>おすすめ：</strong>動画 → ４択 → 入力 → 苦手問題の復習。学習記録は、使っている端末のブラウザに保存されます。</p>
+    <details><summary>南アジアの学習記録をリセットするには</summary><p>ゲームの「復習ノート」→「学習記録の保存・移動・リセット」→「すべての記録をリセット」を選びます。確認すると、このゲームの学習記録が消えて最初から始められます。</p></details>
   </section>
 
-  <div class="section-title">ヨーロッパ</div>
+  <h2 class="section-title asia" id="east-asia">中国・朝鮮半島</h2>
+  <section class="grid" aria-label="中国・朝鮮半島の教材">
+    <a class="card asia" href="China_Geography_Study_Game.html"><div class="num">中</div><div class="title">中国：地理学習ゲーム</div><div class="desc">中国の地形や地域の特徴を復習。</div></a>
+    <a class="card asia" href="Korean_Peninsula_Study_Game.html"><div class="num">韓</div><div class="title">朝鮮半島：地理学習ゲーム</div><div class="desc">朝鮮半島の位置や地域の特徴を確認。</div></a>
+  </section>
+
+  <h2 class="section-title russia" id="russia">ロシア</h2>
+  <section class="grid" aria-label="ロシアの教材">
+    <a class="card map" href="Russia_Color_Map_Study.html"><div class="num">露</div><div class="title">ロシア：地図で学ぶ</div><div class="desc">カラー地図と問題で、位置と特徴を結びつけて復習。</div></a>
+  </section>
+
+
+  <h2 class="section-title" id="europe">ヨーロッパ</h2>
   <section class="grid">
-    <a class="card europe" href="https://nocci-lab.github.io/geography_high_school/Europe_countries.html">
+    <a class="card europe" href="europe_overview.html"><div class="num">全</div><div class="title">ヨーロッパ：全体を復習</div><div class="desc">ヨーロッパの概要をまとめて確認。</div></a>
+    <a class="card europe" href="Europe_countries.html">
   <div class="num">1</div>
   <div class="title">ヨーロッパ：国当てゲーム</div>
   <div class="desc">ヨーロッパの国名を答えるゲーム。</div>
-  <div class="file-name">Europe_countries.html</div>
 </a>
-<a class="card europe" href="https://nocci-lab.github.io/geography_high_school/Europe_nature.html">
+<a class="card europe" href="Europe_nature.html">
   <div class="num">2</div>
   <div class="title">ヨーロッパ：地形や気候</div>
   <div class="desc">山脈・川・半島・気候などの復習。</div>
-  <div class="file-name">Europe_nature.html</div>
 </a>
-<a class="card map" href="https://nocci-lab.github.io/geography_high_school/Europe_map.pdf">
+<a class="card map" href="Europe_map.pdf">
   <div class="num">3</div>
   <div class="title">ヨーロッパの地図（国名入り）</div>
   <div class="desc">国名入り地図で位置関係を確認。</div>
-  <div class="file-name">Europe_map.pdf</div>
 </a>
-<a class="card europe" href="https://nocci-lab.github.io/geography_high_school/europe_history_culture.html">
+<a class="card europe" href="europe_history_culture.html">
   <div class="num">4</div>
   <div class="title">ヨーロッパ：歴史・文化と宗教</div>
   <div class="desc">民族・言語・宗教・歴史の重要語句。</div>
-  <div class="file-name">europe_history_culture.html</div>
 </a>
-<a class="card europe" href="https://nocci-lab.github.io/geography_high_school/europe_eu_integration_quiz.html">
+<a class="card europe" href="europe_eu_integration_quiz.html">
   <div class="num">5</div>
   <div class="title">進むヨーロッパ統合</div>
   <div class="desc">EC・EU・マーストリヒト条約・EUの組織など。</div>
-  <div class="file-name">europe_eu_integration_quiz.html</div>
 </a>
-<a class="card europe" href="https://nocci-lab.github.io/geography_high_school/europe_integration_timeline_quiz.html">
+<a class="card europe" href="europe_integration_timeline_quiz.html">
   <div class="num">6</div>
   <div class="title">ヨーロッパ統合の歩み・タイムライン</div>
   <div class="desc">ECSC・EEC・EURATOM・ユーロ導入など。</div>
-  <div class="file-name">europe_integration_timeline_quiz.html</div>
 </a>
-<a class="card europe" href="https://nocci-lab.github.io/geography_high_school/eu_connections_issues_quiz.html">
+<a class="card europe" href="eu_connections_issues_quiz.html">
   <div class="num">7</div>
   <div class="title">EU加盟国間の結びつき</div>
   <div class="desc">シェンゲン協定・エラスムス計画・ユーロ・EUの課題。</div>
-  <div class="file-name">eu_connections_issues_quiz.html</div>
 </a>
   </section>
 
-  <div class="section-title north">北アメリカ・アメリカ合衆国</div>
+  <h2 class="section-title north" id="north-america">北アメリカ・アメリカ合衆国</h2>
   <section class="grid">
-    <a class="card north" href="https://nocci-lab.github.io/geography_high_school/North_America_quiz_order_random.html">
+    <a class="card north" href="North_America_quiz_order_random.html">
   <div class="num">8</div>
   <div class="title">北アメリカ：小テスト地図ゲーム</div>
   <div class="desc">都市名・民族分布・農業・国名を地図で確認。</div>
-  <div class="file-name">North_America_quiz_order_random.html</div>
 </a>
-<a class="card map" href="https://nocci-lab.github.io/geography_high_school/NorthAmerica_Map_with_Answers.png">
+<a class="card map" href="NorthAmerica_Map_with_Answers.png">
   <div class="num">9</div>
   <div class="title">北アメリカ：小テスト答え入り地図</div>
   <div class="desc">国名・都市名などの答え入り地図で確認。</div>
-  <div class="file-name">NorthAmerica_Map_with_Answers.png</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/NorthAmerica_Nature.html">
+<a class="card north" href="NorthAmerica_Nature.html">
   <div class="num">10</div>
   <div class="title">北アメリカ：自然環境</div>
   <div class="desc">北極海・太平洋・五大湖・ロッキー山脈など。</div>
-  <div class="file-name">NorthAmerica_Nature.html</div>
 </a>
-<a class="card map" href="https://nocci-lab.github.io/geography_high_school/NorthAmerica_Nature_Map_This_One.pdf">
+<a class="card map" href="NorthAmerica_Nature_Map_This_One.pdf">
   <div class="num">11</div>
   <div class="title">北アメリカ：自然環境の地図</div>
   <div class="desc">自然環境の地図PDF。</div>
-  <div class="file-name">NorthAmerica_Nature_Map_This_One.pdf</div>
 </a>
-<a class="card map" href="https://nocci-lab.github.io/geography_high_school/NorthAmerica_Nature_Map_with_Answers.png">
+<a class="card map" href="NorthAmerica_Nature_Map_with_Answers.png">
   <div class="num">12</div>
   <div class="title">北アメリカ：自然環境の答え入り地図</div>
   <div class="desc">自然環境の答え入り地図で確認。</div>
-  <div class="file-name">NorthAmerica_Nature_Map_with_Answers.png</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/About_NorthAmerica.html">
+<a class="card north" href="About_NorthAmerica.html">
   <div class="num">13</div>
   <div class="title">北アメリカ：要点まとめ</div>
   <div class="desc">北アメリカの概観・地形・国境・気候。</div>
-  <div class="file-name">About_NorthAmerica.html</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/Countries_Around_NorthAmerica_no_image.html">
+<a class="card north" href="Countries_Around_NorthAmerica_no_image.html">
   <div class="num">14</div>
   <div class="title">アメリカ合衆国の周辺国</div>
   <div class="desc">カナダ・メキシコ・キューバ・パナマなど。</div>
-  <div class="file-name">Countries_Around_NorthAmerica_no_image.html</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/Features_of_America_and_ethnicity.html">
+<a class="card north" href="Features_of_America_and_ethnicity.html">
   <div class="num">15</div>
   <div class="title">アメリカ合衆国の特徴と民族</div>
   <div class="desc">アメリカの特徴・気候・多民族社会・民族分布。</div>
-  <div class="file-name">Features_of_America_and_ethnicity.html</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/Size_Of_America_and_the_Cities.html">
+<a class="card north" href="Size_Of_America_and_the_Cities.html">
   <div class="num">16</div>
   <div class="title">アメリカの国土・都市・農業</div>
   <div class="desc">国土拡大・都市構造・都市問題・農業。</div>
-  <div class="file-name">Size_Of_America_and_the_Cities.html</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/Americas_Agriculture.html">
+<a class="card north" href="Americas_Agriculture.html">
   <div class="num">17</div>
   <div class="title">アメリカの農業</div>
   <div class="desc">適地適作・農業地帯・農業設備・農業地域。</div>
-  <div class="file-name">Americas_Agriculture.html</div>
 </a>
-<a class="card north" href="https://nocci-lab.github.io/geography_high_school/Americas_Mining_Industry_and_other_Industries.html">
+<a class="card north" href="Americas_Mining_Industry_and_other_Industries.html">
   <div class="num">18</div>
   <div class="title">アメリカの鉱工業とその他の工業</div>
   <div class="desc">鉱産資源・工業地域の変化・主要工業都市。</div>
-  <div class="file-name">Americas_Mining_Industry_and_other_Industries.html</div>
 </a>
   </section>
 </main>
 
-<footer>© geography_high_school｜中間テスト対策</footer>
+<footer>高校地理の学習室 ｜ 地図でつなげて、ひとつずつ覚える</footer>
 </body>
 </html>
+
