@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b4c">
+  <title>東南アジア完全攻略ゲーム</title>
+  <style>
+    :root {
+      --navy:#073b4c; --navy2:#0b5268; --ink:#15313b; --paper:#fffef8;
+      --cream:#f5f0df; --yellow:#ffd166; --orange:#f28c4b; --teal:#06a88d;
+      --green:#1f9d72; --red:#e05260; --blue:#2f80ed; --muted:#66828c;
+      --shadow:0 18px 50px rgba(7,59,76,.17); --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{font-size:16px}
+    body{
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%,rgba(255,209,102,.50),transparent 22rem),
+        radial-gradient(circle at 88% 80%,rgba(6,168,141,.18),transparent 28rem),
+        linear-gradient(145deg,#f9f4e5,#e7f5ef);
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .app{width:min(970px,100%);min-height:100vh;margin:auto;padding:clamp(16px,3vw,32px)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy);letter-spacing:.02em}
+    .logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:var(--navy);color:white;font-size:1.65rem;box-shadow:0 10px 24px rgba(7,59,76,.24)}
+    .mini-btn{border:2px solid rgba(7,59,76,.13);background:rgba(255,255,255,.72);color:var(--navy);border-radius:999px;padding:10px 15px;font-weight:800}
+    .screen{display:none}
+    .screen.active{display:block;animation:rise .28s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero,.card{background:rgba(255,254,248,.95);border:1px solid rgba(7,59,76,.10);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero{padding:clamp(24px,5vw,48px);position:relative;overflow:hidden}
+    .hero:after{content:"SEA";position:absolute;right:-18px;top:-25px;font-size:clamp(5rem,17vw,10rem);font-weight:1000;color:rgba(6,168,141,.06);transform:rotate(-8deg);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3f6f1;color:#08745f;border-radius:999px;padding:7px 12px;font-size:.88rem;font-weight:900}
+    h1{font-size:clamp(2rem,6vw,4.25rem);line-height:1.04;margin:18px 0 14px;color:var(--navy);letter-spacing:-.035em;max-width:760px}
+    h1 em{font-style:normal;color:var(--teal)}
+    .lead{font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.8;color:#46636c;max-width:730px;margin:0 0 28px}
+    .coverage{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+    .chip{border:1px solid #cbe3db;background:white;border-radius:999px;padding:8px 12px;font-weight:800;color:#315963;font-size:.9rem}
+    .setup{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+    .setup-block{background:#f7f8f2;border:1px solid #e1e6da;border-radius:18px;padding:18px}
+    .setup-block.full{grid-column:1/-1}
+    .label{display:block;font-size:.9rem;font-weight:900;color:var(--navy);margin-bottom:10px}
+    .segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .mode-btn{border:2px solid #d8e4df;background:white;border-radius:14px;padding:14px 10px;font-weight:900;color:#3f5d65}
+    .mode-btn.selected{border-color:var(--teal);background:#e3f7f1;color:#08745f;box-shadow:inset 0 0 0 1px var(--teal)}
+    select{width:100%;min-height:52px;border:2px solid #d8e4df;background:white;color:var(--ink);border-radius:14px;padding:0 44px 0 14px;font-weight:800;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#51717a 50%),linear-gradient(135deg,#51717a 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+    .start-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .primary,.secondary,.danger{border:0;border-radius:16px;padding:15px 22px;font-weight:1000;min-height:54px}
+    .primary{background:var(--navy);color:white;box-shadow:0 10px 24px rgba(7,59,76,.22)}
+    .primary:hover{background:var(--navy2)}
+    .secondary{background:#e3f7f1;color:#08745f;border:2px solid #b8e6da}
+    .danger{background:#fff0f1;color:#b92d3d;border:2px solid #f2c5cb}
+    .resume{display:none;margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff8df;border:2px solid #f3d26d;color:#6d5310;font-weight:900}
+    .resume.show{display:block}
+    .quiz-head{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-bottom:14px}
+    .progress-wrap{min-width:0}
+    .progress-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:900;color:var(--navy)}
+    .progress{height:13px;background:rgba(7,59,76,.11);border-radius:999px;overflow:hidden}
+    .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:inherit;transition:width .3s ease}
+    .score-pill{background:var(--navy);color:white;border-radius:18px;padding:12px 16px;font-weight:1000;white-space:nowrap}
+    .question-card{padding:clamp(22px,5vw,44px);min-height:520px;display:flex;flex-direction:column}
+    .question-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .category{display:inline-block;border-radius:999px;padding:7px 12px;background:#e9f2f4;color:#315963;font-weight:900;font-size:.88rem}
+    .mode-label{color:var(--muted);font-size:.9rem;font-weight:800}
+    .question{font-size:clamp(1.45rem,4vw,2.35rem);line-height:1.5;color:var(--navy);font-weight:1000;margin:30px 0 26px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .option{border:2px solid #dbe7e3;background:white;color:#244650;text-align:left;border-radius:17px;padding:16px 18px;font-weight:900;min-height:64px;transition:.16s ease}
+    .option:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+    .option.correct{background:#e1f6ec;border-color:var(--green);color:#11704f}
+    .option.wrong{background:#fff0f1;border-color:var(--red);color:#a92737}
+    .option:disabled{cursor:default}
+    .typing-box{display:flex;gap:10px;align-items:stretch}
+    .answer-input{flex:1;min-width:0;border:3px solid #d8e5e1;border-radius:17px;padding:15px 17px;font-size:1.12rem;font-weight:800;color:var(--navy);background:white;outline:none}
+    .answer-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(6,168,141,.12)}
+    .feedback{display:none;margin-top:22px;border-radius:17px;padding:17px 18px;line-height:1.7;font-weight:800}
+    .feedback.show{display:block;animation:rise .2s ease both}
+    .feedback.good{background:#e1f6ec;color:#126649;border:2px solid #b8e8d1}
+    .feedback.bad{background:#fff0f1;color:#963142;border:2px solid #f0c6cc}
+    .answer-line{font-size:1.06rem;font-weight:1000;margin-bottom:4px}
+    .quiz-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:auto;padding-top:24px}
+    .next-btn,.reveal-btn{display:none}
+    .next-btn.show,.reveal-btn.show{display:inline-flex;align-items:center;justify-content:center}
+    .result-card{padding:clamp(24px,5vw,46px);text-align:center}
+    .result-icon{font-size:4rem;line-height:1;margin-bottom:8px}
+    .result-card h2{font-size:clamp(2rem,5vw,3.25rem);color:var(--navy);margin:8px 0}
+    .big-score{font-size:clamp(3.2rem,10vw,6rem);line-height:1;font-weight:1000;color:var(--teal);margin:20px 0 12px}
+    .result-sub{color:#55717a;font-weight:800;margin-bottom:25px}
+    .breakdown{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:24px 0}
+    .break-item{background:#f3f6f1;border-radius:15px;padding:13px 8px}
+    .break-item b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:4px}
+    .break-item span{font-size:.78rem;color:#68818a;font-weight:800}
+    .result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+    .note{margin-top:16px;color:#71878e;font-size:.86rem;line-height:1.65}
+    .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:20;pointer-events:none;animation:fall 2.8s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.2}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:700px){
+      .setup{grid-template-columns:1fr}.setup-block.full{grid-column:auto}.options{grid-template-columns:1fr}.question-card{min-height:600px}.typing-box{flex-direction:column}.breakdown{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start}.brand span:last-child{font-size:.92rem}.mini-btn{padding:8px 11px}.score-pill{padding:10px 12px}.quiz-head{align-items:center}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">🧭</span><span>東南アジア完全攻略</span></div>
+    <button class="mini-btn" id="homeBtn" type="button">ホーム</button>
+  </header>
+
+  <section class="screen active" id="startScreen">
+    <div class="hero">
+      <span class="eyebrow">高校地理・定期テスト対策</span>
+      <h1>プリントのすべてを<br><em>ゲームで覚える。</em></h1>
+      <p class="lead">空欄だけでなく、ハノイ・ホーチミン・各国の特徴・農産物・政策・ASEANまで出題。4択で覚えてから、タイプ入力で本当に書けるか確認できます。</p>
+      <div class="coverage">
+        <span class="chip">11か国</span><span class="chip">首都・最大都市</span><span class="chip">旧宗主国・宗教</span><span class="chip">地形・産業</span><span class="chip">歴史・政策</span><span class="chip">ASEAN・南沙群島</span>
+      </div>
+      <div class="setup">
+        <div class="setup-block">
+          <span class="label">出題方法</span>
+          <div class="segmented" role="group" aria-label="出題方法">
+            <button class="mode-btn selected" data-mode="choice" type="button">4択</button>
+            <button class="mode-btn" data-mode="typing" type="button">タイプ入力</button>
+          </div>
+        </div>
+        <div class="setup-block">
+          <label class="label" for="rangeSelect">練習する範囲</label>
+          <select id="rangeSelect">
+            <option value="all">全範囲（全問）</option>
+            <option value="basic">国名・首都・都市</option>
+            <option value="rule">旧宗主国・宗教</option>
+            <option value="nature">地形・農業・資源</option>
+            <option value="history">歴史・政策・社会</option>
+            <option value="region">ASEAN・南沙群島・NIES</option>
+          </select>
+        </div>
+        <div class="setup-block full">
+          <span class="label">出題順</span>
+          <div class="segmented" role="group" aria-label="出題順">
+            <button class="mode-btn selected" data-order="random" type="button">ランダム</button>
+            <button class="mode-btn" data-order="sheet" type="button">プリント順</button>
+          </div>
+        </div>
+      </div>
+      <div class="start-row">
+        <button class="primary" id="startBtn" type="button">練習を始める</button>
+        <button class="secondary" id="weakBtn" type="button">苦手問題だけ復習 <span id="weakCount">0</span></button>
+      </div>
+      <button class="resume" id="resumeBtn" type="button">前回の続きから再開</button>
+      <p class="note" id="questionCountNote"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="quizScreen">
+    <div class="quiz-head">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progressText">1 / 1</span><span id="rangeText">全範囲</span></div>
+        <div class="progress" aria-label="進み具合"><div id="progressBar"></div></div>
+      </div>
+      <div class="score-pill">正解 <span id="scoreText">0</span></div>
+    </div>
+    <div class="card question-card">
+      <div class="question-top"><span class="category" id="categoryText"></span><span class="mode-label" id="modeText"></span></div>
+      <div class="question" id="questionText"></div>
+      <div id="answerArea"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="quiz-actions">
+        <button class="secondary reveal-btn" id="revealBtn" type="button">答えを見る</button>
+        <button class="primary next-btn" id="nextBtn" type="button">次の問題</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="resultScreen">
+    <div class="card result-card">
+      <div class="result-icon" id="resultIcon">🎉</div>
+      <h2 id="resultTitle">おつかれさま！</h2>
+      <div class="big-score" id="finalScore">0%</div>
+      <div class="result-sub" id="resultSub"></div>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="result-actions">
+        <button class="primary" id="retryMissedBtn" type="button">まちがえた問題を復習</button>
+        <button class="secondary" id="sameAgainBtn" type="button">同じ範囲をもう一度</button>
+        <button class="secondary" id="backHomeBtn" type="button">範囲を選び直す</button>
+      </div>
+      <p class="note">入力モードでは、表記ゆれ（ボルネオ島／カリマンタン島など）も正解になります。</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const CATEGORY_NAMES = {
+    basic:'国名・首都・都市', rule:'旧宗主国・宗教', nature:'地形・農業・資源',
+    history:'歴史・政策・社会', region:'ASEAN・南沙群島・NIES'
+  };
+
+  const countries = [
+    {code:'A',name:'ベトナム',capital:'ハノイ',colonizer:'フランス',religion:'大乗仏教'},
+    {code:'B',name:'ラオス',capital:'ビエンチャン',colonizer:'フランス',religion:'上座部仏教'},
+    {code:'C',name:'カンボジア',capital:'プノンペン',colonizer:'フランス',religion:'上座部仏教'},
+    {code:'D',name:'タイ',capital:'バンコク',colonizer:'なし（緩衝国）',religion:'上座部仏教'},
+    {code:'E',name:'ミャンマー',capital:'ネーピードー',colonizer:'イギリス',religion:'上座部仏教'},
+    {code:'F',name:'マレーシア',capital:'クアラルンプール',colonizer:'イギリス',religion:'イスラム教'},
+    {code:'G',name:'シンガポール',capital:'シンガポール',colonizer:'イギリス',religion:'複数の宗教が混在'},
+    {code:'H',name:'ブルネイ',capital:'バンダルスリブガワン',colonizer:'イギリス',religion:'イスラム教'},
+    {code:'I',name:'フィリピン',capital:'マニラ',colonizer:'スペイン → アメリカ合衆国',religion:'キリスト教'},
+    {code:'J',name:'インドネシア',capital:'ジャカルタ',colonizer:'オランダ',religion:'イスラム教'},
+    {code:'K',name:'東ティモール',capital:'ディリ',colonizer:'ポルトガル → インドネシア',religion:'キリスト教'}
+  ];
+
+  const pools = {
+    country:countries.map(x=>x.name),
+    capital:countries.map(x=>x.capital),
+    colonizer:['フランス','イギリス','スペイン → アメリカ合衆国','オランダ','ポルトガル → インドネシア','なし（緩衝国）'],
+    religion:['大乗仏教','上座部仏教','イスラム教','キリスト教','複数の宗教が混在'],
+    peninsula:['インドシナ半島','マレー半島','インドシナ半島とマレー半島','島国'],
+    river:['メコン川','チャオプラヤ川','エーヤワディー川','紅河','サルウィン川'],
+    island:['カリマンタン島（ボルネオ島）','ルソン島','ミンダナオ島','ジャワ島','スマトラ島','ティモール島','バリ島'],
+    product:['コメ','コーヒー豆','天然ゴム','パーム油','バナナ','コプラ油（ヤシ油）','石油','天然ガス','すず','ニッケル','エビの養殖'],
+    policy:['ドイモイ政策','ブミプトラ政策','ルックイースト政策','開発独裁','「多様性の中の統一」'],
+    city:['ホーチミン','ヤンゴン','ヌサンタラ','バンコク','ジャカルタ'],
+    year:['1967年','2025年10月','20世紀後半','1945年'],
+    organization:['ASEAN（東南アジア諸国連合）','アジアNIES','APEC','EU']
+  };
+
+  const questions = [];
+  let orderCounter = 0;
+  function add(q){ questions.push({...q, order:orderCounter++}); }
+  function aliasesFor(value){
+    const map = {
+      'なし（緩衝国）':['なし','植民地化されていない','緩衝国'],
+      'スペイン → アメリカ合衆国':['スペインとアメリカ','スペイン、アメリカ','スペインからアメリカ','スペイン→アメリカ'],
+      'ポルトガル → インドネシア':['ポルトガルとインドネシア','ポルトガル、インドネシア','ポルトガルからインドネシア'],
+      '複数の宗教が混在':['混在','宗教が混在','さまざまな宗教'],
+      'キリスト教':['キリスト'], 'イスラム教':['イスラム'],
+      '上座部仏教':['上座仏教'], '東ティモール':['ティモールレステ']
+    };
+    return map[value] || [];
+  }
+
+  countries.forEach(c => {
+    add({id:`code-${c.code}`,cat:'basic',type:'country',prompt:`プリントの記号「${c.code}」の国は？`,answer:c.name,aliases:aliasesFor(c.name),explain:`記号${c.code}は${c.name}です。`});
+    add({id:`capital-${c.code}`,cat:'basic',type:'capital',prompt:`${c.name}の首都は？`,answer:c.capital,explain:`${c.name}の首都は${c.capital}です。`});
+    add({id:`capital-country-${c.code}`,cat:'basic',type:'country',prompt:`首都が「${c.capital}」の国は？`,answer:c.name,aliases:aliasesFor(c.name),explain:`${c.capital}は${c.name}の首都です。`});
+    add({id:`colonizer-${c.code}`,cat:'rule',type:'colonizer',prompt:`${c.name}の旧宗主国（支配した国）は？`,answer:c.colonizer,aliases:aliasesFor(c.colonizer),explain:c.colonizer==='なし（緩衝国）'?'タイは植民地化されず、イギリス領とフランス領の間の緩衝国になりました。':`${c.name}の旧宗主国は${c.colonizer}です。`});
+    add({id:`religion-${c.code}`,cat:'rule',type:'religion',prompt:`${c.name}で中心となる宗教・宗教構成は？`,answer:c.religion,aliases:aliasesFor(c.religion),explain:`${c.name}は「${c.religion}」として整理します。`});
+  });
+
+  add({id:'vietnam-largest',cat:'basic',type:'city',prompt:'ベトナムの最大都市は？',answer:'ホーチミン',aliases:['ホーチミン市'],explain:'首都はハノイ、最大都市はホーチミンです。'});
+  add({id:'myanmar-largest',cat:'basic',type:'city',prompt:'ミャンマーの最大都市は？',answer:'ヤンゴン',explain:'首都はネーピードー、最大都市はヤンゴンです。'});
+  add({id:'philippines-capital-island',cat:'basic',type:'island',prompt:'フィリピンの首都マニラがある島は？',answer:'ルソン島',aliases:['ルソン'],explain:'マニラはルソン島に位置します。'});
+  add({id:'indonesia-capital-island',cat:'basic',type:'island',prompt:'インドネシアの首都ジャカルタがある島は？',answer:'ジャワ島',aliases:['ジャワ'],explain:'ジャカルタは人口が集中するジャワ島に位置します。'});
+
+  const facts = [
+    ['vn-pen','nature','peninsula','ベトナムが位置する半島は？','インドシナ半島',['インドシナ'],'ベトナムはインドシナ半島にあります。'],
+    ['vn-river','nature','river','ベトナムを流れ、稲作を支える大河は？','メコン川',['メコン'],'メコン川流域ではコメが生産され、輸出も盛んです。'],
+    ['vn-rice','nature','product','ベトナムのメコン川流域で生産され、輸出される作物は？','コメ',['米'],'メコン川流域ではコメの生産・輸出が盛んです。'],
+    ['vn-coffee','nature','product','ベトナムの代表的な輸出農産物は？','コーヒー豆',['コーヒー'],'ベトナムはコーヒー豆の生産・輸出が盛んです。'],
+    ['vn-shrimp','nature','product','ベトナムで盛んな水産業は？','エビの養殖',['えび','エビ養殖'],'ベトナムではエビの養殖も盛んです。'],
+    ['laos-pen','nature','peninsula','ラオスが位置する半島は？','インドシナ半島',['インドシナ'],'ラオスはインドシナ半島の内陸国です。'],
+    ['laos-river','nature','river','ラオスを流れ、稲作を支える大河は？','メコン川',['メコン'],'ラオスではメコン川流域でコメが作られます。'],
+    ['laos-rice','nature','product','ラオスのメコン川流域で生産される主な作物は？','コメ',['米'],'ラオスではメコン川流域でコメが作られます。'],
+    ['cam-pen','nature','peninsula','カンボジアが位置する半島は？','インドシナ半島',['インドシナ'],'カンボジアはインドシナ半島にあります。'],
+    ['cam-river','nature','river','カンボジアを流れ、稲作を支える大河は？','メコン川',['メコン'],'カンボジアではメコン川流域でコメが作られます。'],
+    ['cam-rice','nature','product','カンボジアのメコン川流域で生産される主な作物は？','コメ',['米'],'カンボジアではメコン川流域でコメが作られます。'],
+    ['thai-pen1','nature','peninsula','タイの大部分が位置する半島は？','インドシナ半島',['インドシナ'],'タイはインドシナ半島に位置し、南部はマレー半島へ続きます。'],
+    ['thai-pen2','nature','peninsula','タイ南部がのびている半島は？','マレー半島',['マレー'],'タイはインドシナ半島とマレー半島の両方にまたがります。'],
+    ['thai-river','nature','river','タイの中央部を流れ、稲作を支える川は？','チャオプラヤ川',['チャオプラヤ'],'チャオプラヤ川流域はタイの重要な稲作地域です。'],
+    ['thai-rice','nature','product','タイが多く輸出する代表的な農産物は？','コメ',['米'],'タイは世界有数のコメ輸出国です。'],
+    ['thai-rubber','nature','product','タイで生産が盛んな樹液由来の作物は？','天然ゴム',['ゴム'],'タイでは天然ゴムの生産が盛んです。'],
+    ['thai-palm','nature','product','タイで生産される油料作物は？','パーム油',['パーム'],'タイではパーム油も生産されます。'],
+    ['thai-auto','nature','city','タイで自動車工場が集まる首都周辺は？','バンコク',['バンコク周辺'],'タイではバンコク周辺に自動車工場が集まっています。'],
+    ['my-pen','nature','peninsula','ミャンマーが位置する半島は？','インドシナ半島',['インドシナ'],'ミャンマーはインドシナ半島にあります。'],
+    ['my-river','nature','river','ミャンマーの中央を流れ、稲作を支える川は？','エーヤワディー川',['エーヤワディー','イラワジ川','イラワジ'],'エーヤワディー川流域ではコメが生産されます。'],
+    ['my-rice','nature','product','ミャンマーのエーヤワディー川流域で生産される作物は？','コメ',['米'],'エーヤワディー川流域ではコメが生産されます。'],
+    ['my-tin','nature','product','ミャンマーで産出する鉱産資源としてプリントにあるものは？','すず',['スズ','錫'],'ミャンマーでは、すずも産出します。'],
+    ['mal-pen','nature','peninsula','マレーシア西部が位置する半島は？','マレー半島',['マレー'],'マレーシアはマレー半島とカリマンタン島に領土があります。'],
+    ['mal-island','nature','island','マレーシア東部がある島は？','カリマンタン島（ボルネオ島）',['カリマンタン島','ボルネオ島','カリマンタン','ボルネオ'],'マレーシア東部はカリマンタン島（ボルネオ島）にあります。'],
+    ['mal-oil','nature','product','マレーシアのカリマンタン島側で産出する資源は？','石油',['原油'],'マレーシアでは石油を産出します。'],
+    ['mal-palm','nature','product','マレーシアの代表的なプランテーション作物は？','パーム油',['パーム'],'マレーシアではパーム油の生産が盛んです。'],
+    ['mal-rice','nature','product','マレーシアの棚田で作られる作物は？','コメ',['米'],'プリントでは、棚田でのコメ作りも整理されています。'],
+    ['sg-tip','nature','peninsula','シンガポールが位置する半島の先端は？','マレー半島',['マレー'],'シンガポールはマレー半島の先端部にあります。'],
+    ['sg-trade','nature','organization','シンガポールの発展を支えた「中継する貿易」は？','中継貿易',['なかつぎ貿易'],'シンガポールは中継貿易で発展し、工業化も進みました。'],
+    ['bru-island','nature','island','ブルネイが位置する島は？','カリマンタン島（ボルネオ島）',['カリマンタン島','ボルネオ島','カリマンタン','ボルネオ'],'ブルネイはカリマンタン島（ボルネオ島）にあります。'],
+    ['bru-oil','nature','product','ブルネイの経済を支える代表的な資源は？','石油',['原油'],'ブルネイは石油資源に恵まれています。'],
+    ['ph-luzon','nature','island','フィリピンの首都マニラがある北部の島は？','ルソン島',['ルソン'],'マニラはルソン島にあります。'],
+    ['ph-mindanao','nature','island','フィリピン南部でイスラム教徒が多い島は？','ミンダナオ島',['ミンダナオ'],'ミンダナオ島ではモロ族による独立運動が起きました。'],
+    ['ph-nickel','nature','product','フィリピンで産出する重要な鉱産資源は？','ニッケル',[],'フィリピンはニッケル資源が豊富です。'],
+    ['ph-banana','nature','product','フィリピンの代表的な輸出果物は？','バナナ',[],'フィリピンではバナナのプランテーション農業が盛んです。'],
+    ['ph-copra','nature','product','フィリピンで生産される、ヤシからとる油は？','コプラ油（ヤシ油）',['コプラ油','ヤシ油'],'フィリピンではコプラ油（ヤシ油）が生産されます。'],
+    ['ph-rice','nature','product','フィリピンの棚田で作られる作物は？','コメ',['米'],'フィリピンでは棚田でコメが作られます。'],
+    ['id-java','nature','island','インドネシアで人口が集中する島は？','ジャワ島',['ジャワ'],'インドネシアではジャワ島に人口が集中しています。'],
+    ['id-borneo','nature','island','インドネシアで石油を産出し、ヌサンタラ建設地でもある島は？','カリマンタン島（ボルネオ島）',['カリマンタン島','ボルネオ島','カリマンタン','ボルネオ'],'カリマンタン島では石油を産出し、ヌサンタラへの首都移転計画も進められています。'],
+    ['id-sumatra','nature','island','インドネシアで石油を産出する西部の大きな島は？','スマトラ島',['スマトラ'],'スマトラ島では石油を産出します。'],
+    ['id-oil','nature','product','インドネシアの代表的な化石燃料①は？','石油',['原油'],'インドネシアは石油・天然ガスなどの資源が豊富です。'],
+    ['id-gas','nature','product','インドネシアの代表的な化石燃料②は？','天然ガス',['ガス'],'インドネシアは石油・天然ガスなどの資源が豊富です。'],
+    ['id-tin','nature','product','インドネシアで産出する金属資源①は？','すず',['スズ','錫'],'インドネシアでは、すずも産出します。'],
+    ['id-nickel','nature','product','インドネシアで産出する金属資源②は？','ニッケル',[],'インドネシアはニッケル資源でも知られます。'],
+    ['id-palm','nature','product','インドネシアの代表的な油料作物は？','パーム油',['パーム'],'インドネシアはパーム油の大生産国です。'],
+    ['id-rubber','nature','product','インドネシアで生産される樹液由来の作物は？','天然ゴム',['ゴム'],'インドネシアでは天然ゴムも生産されます。'],
+    ['id-coffee','nature','product','インドネシアの代表的な飲料作物は？','コーヒー豆',['コーヒー'],'インドネシアではコーヒー豆も生産されます。'],
+    ['id-copra','nature','product','インドネシアで生産されるヤシ由来の油は？','コプラ油（ヤシ油）',['コプラ油','ヤシ油'],'インドネシアではコプラ油（ヤシ油）も生産されます。'],
+    ['id-shrimp','nature','product','インドネシアで盛んな水産業は？','エビの養殖',['えび','エビ養殖'],'インドネシアではエビの養殖も行われます。'],
+    ['id-rice','nature','product','インドネシアの棚田で作られる作物は？','コメ',['米'],'インドネシアでは棚田でコメが作られます。'],
+    ['id-bali','nature','island','インドネシアでヒンドゥー教徒が多い島は？','バリ島',['バリ'],'イスラム教徒が多いインドネシアの中で、バリ島にはヒンドゥー教徒が多く暮らします。'],
+    ['tl-island','nature','island','東ティモールが位置する島は？','ティモール島',['ティモール'],'東ティモールはティモール島の東部にあります。']
+  ];
+  facts.forEach(([id,cat,type,prompt,answer,aliases,explain])=>add({id,cat,type,prompt,answer,aliases,explain}));
+
+  const history = [
+    ['vn-war1','ベトナム戦争の前に、フランスからの独立をめぐって起きた戦争は？','インドシナ戦争',['第一次インドシナ戦争'],['インドシナ戦争','カンボジア内戦','東ティモール紛争','ミンダナオ紛争'],'インドシナ戦争の後、ベトナム戦争へと続きました。'],
+    ['vn-war2','インドシナ戦争の後に起きた戦争は？','ベトナム戦争',[],['ベトナム戦争','カンボジア内戦','東ティモール紛争','ミンダナオ紛争'],'インドシナ戦争からベトナム戦争へと続きました。'],
+    ['vn-doimoi','ベトナムの「刷新」を意味する経済改革政策は？','ドイモイ政策',['ドイモイ'],null,'ドイモイ（刷新）政策の推進で工業化が進みました。'],
+    ['vn-result','ベトナムでドイモイ政策により進んだものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'ドイモイ政策により工業化が進みました。'],
+    ['cam-war','カンボジアでかつて起きた内戦は？','カンボジア内戦',[],['カンボジア内戦','ベトナム戦争','東ティモール紛争','ミンダナオ紛争'],'カンボジアでは内戦が起きました。'],
+    ['cam-ruins','カンボジアにある世界的な遺跡は？','アンコールワット',['アンコール・ワット'],['アンコールワット','ボロブドゥール','アユタヤ','バガン'],'カンボジアにはアンコールワットの遺跡があります。'],
+    ['thai-buffer','タイが植民地化されなかった理由として、プリントに示された役割は？','緩衝国',['緩衝地帯'],['緩衝国','宗主国','委任統治領','保護領'],'タイはイギリス領とフランス領の間の緩衝国となりました。'],
+    ['thai-industry','タイで近年進んでいるものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'タイでは工業化が進み、バンコク周辺に自動車工場が集まっています。'],
+    ['my-rule','ミャンマーで民主化運動を弾圧してきた政治体制は？','軍事政権',['軍政'],['軍事政権','議院内閣制','絶対王政','直接民主制'],'ミャンマーでは軍事政権が民主化運動を弾圧してきました。'],
+    ['my-leader','ミャンマーの民主化運動指導者は？','アウン・サン・スー・チー',['アウンサンスーチー','アウン・サン・スーチー'],['アウン・サン・スー・チー','ホー・チ・ミン','リー・クアンユー','スカルノ'],'アウン・サン・スー・チー氏はミャンマーの民主化運動指導者です。'],
+    ['mal-prefer','マレーシアで優遇される系統は？','マレー系',['マレー人','マレー系住民'],['マレー系','中国系','インド系','ヨーロッパ系'],'マレーシアではマレー系優遇政策が行われました。'],
+    ['mal-bumi','マレーシアのマレー系優遇政策は？','ブミプトラ政策',['ブミプトラ'],null,'ブミプトラ政策はマレー系住民を優遇する政策です。'],
+    ['mal-look','マレーシアが日本など東アジアの発展を学ぼうとした政策は？','ルックイースト政策',['ルック・イースト政策','ルックイースト'],null,'ルックイースト政策の推進で工業化が進みました。'],
+    ['mal-industry','ルックイースト政策の推進により、マレーシアで進んだものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'ルックイースト政策の推進で工業化が進みました。'],
+    ['sg-nies','中継貿易から工業化が進んだシンガポールは、何の一つ？','アジアNIES',['NIES','アジアニーズ'],null,'シンガポールはアジアNIESの一つです。'],
+    ['sg-industry','シンガポールで中継貿易とともに進んだものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'シンガポールでは中継貿易から工業化が進みました。'],
+    ['sg-ethnic','シンガポールで多い華僑は何系の人々？','中国系',['中国人'],['中国系','マレー系','インド系','アラブ系'],'シンガポールでは中国系の華僑が多く暮らします。'],
+    ['ph-dev','フィリピンの工業化期にみられた強権的な開発体制は？','開発独裁',[],null,'フィリピンでは工業化が進む一方、開発独裁もみられました。'],
+    ['ph-industry','フィリピンで近年進んでいるものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'フィリピンでは工業化が進みました。'],
+    ['ph-conflict','フィリピン南部で起きた紛争は？','ミンダナオ紛争',[],['ミンダナオ紛争','東ティモール紛争','カンボジア内戦','ベトナム戦争'],'ミンダナオ島ではモロ族による独立運動が起きました。'],
+    ['ph-moro-religion','ミンダナオ島で独立運動を行ったモロ族の宗教は？','イスラム教',['イスラム'],null,'モロ族はイスラム教徒です。'],
+    ['ph-moro','ミンダナオ島で独立運動を行った民族は？','モロ族',['モロ'],['モロ族','カレン族','華僑','タミル人'],'モロ族による独立運動がミンダナオ紛争につながりました。'],
+    ['id-dev','インドネシアの工業化期にみられた強権的な開発体制は？','開発独裁',[],null,'インドネシアでは工業化が進む一方、開発独裁もみられました。'],
+    ['id-industry','インドネシアで近年進んでいるものは？','工業化',[],['工業化','砂漠化','遊牧','鎖国'],'インドネシアでは工業化が進みました。'],
+    ['id-bali-religion','インドネシアのバリ島に多い宗教は？','ヒンドゥー教',['ヒンドゥー'],['ヒンドゥー教','イスラム教','キリスト教','上座部仏教'],'イスラム教徒が多いインドネシアの中で、バリ島にはヒンドゥー教徒が多く暮らします。'],
+    ['id-forest','インドネシアで伐採が問題となっている森林は？','熱帯林',['熱帯雨林'],['熱帯林','タイガ','硬葉樹林','ステップ'],'熱帯林を伐採し、プランテーション農業の農園にすることが問題です。'],
+    ['id-plantation','インドネシアで熱帯林の伐採後に広がる大規模農園は？','プランテーション農園',['プランテーション'],['プランテーション農園','オアシス農業','酪農地帯','焼畑のみ'],'熱帯林が伐採され、プランテーション農園に変えられています。'],
+    ['id-motto','多民族国家インドネシアの国是は？','「多様性の中の統一」',['多様性の中の統一'],null,'インドネシアは「多様性の中の統一」を掲げます。'],
+    ['id-newcapital','インドネシアの移転予定の新首都名は？','ヌサンタラ',[],null,'カリマンタン島のヌサンタラへの首都移転計画が進められています。'],
+    ['id-newisland','インドネシアの新首都ヌサンタラが建設される島は？','カリマンタン島（ボルネオ島）',['カリマンタン島','ボルネオ島','カリマンタン','ボルネオ'],null,'ヌサンタラはカリマンタン島（ボルネオ島）に建設されます。'],
+    ['tl-conflict','東ティモールでかつて起きた紛争は？','東ティモール紛争',[],['東ティモール紛争','ミンダナオ紛争','カンボジア内戦','ベトナム戦争'],'東ティモール紛争を経て、インドネシアから独立しました。'],
+    ['tl-independent','東ティモールが独立した相手は？','インドネシア',[],null,'東ティモールはインドネシアから独立しました。']
+  ];
+  history.forEach(([id,prompt,answer,aliases,choices,explain])=>add({id,cat:'history',type: answer.includes('政策')?'policy':'country',prompt,answer,aliases,choices,explain}));
+
+  const regional = [
+    {id:'asean-name',type:'organization',prompt:'ASEANの日本語名は？',answer:'東南アジア諸国連合',aliases:['ASEAN','アセアン'],choices:['東南アジア諸国連合','アジア太平洋経済協力','ヨーロッパ連合','南アジア地域協力連合'],explain:'ASEANは東南アジア諸国連合の略称です。'},
+    {id:'asean-year',type:'year',prompt:'ASEANが結成された年は？',answer:'1967年',aliases:['1967'],explain:'ASEANは1967年に結成されました。'},
+    {id:'asean-purpose1',type:'organization',prompt:'ASEANが協力をめざす3分野は「経済・社会」と何？',answer:'文化',aliases:[],choices:['文化','軍事','宗教統一','領土拡大'],explain:'ASEANは経済・社会・文化の面での協力をめざします。'},
+    {id:'asean-original-purpose',type:'organization',prompt:'ASEAN発足当初、インドシナ半島の何勢力に対抗する目的があった？',answer:'社会主義勢力',aliases:['社会主義'],choices:['社会主義勢力','植民地主義勢力','遊牧勢力','宗教勢力'],explain:'発足当初は、インドシナ半島の社会主義勢力に対抗する目的もありました。'},
+    {id:'asean-founders',type:'organization',prompt:'ASEANの原加盟5か国をすべて答えよう。',answer:'タイ・インドネシア・シンガポール・フィリピン・マレーシア',acceptAll:['タイ','インドネシア','シンガポール','フィリピン','マレーシア'],choices:['タイ・インドネシア・シンガポール・フィリピン・マレーシア','ベトナム・ラオス・カンボジア・ミャンマー・タイ','日本・韓国・中国・台湾・香港','インドネシア・ブルネイ・ベトナム・ラオス・東ティモール'],explain:'1967年、タイ・インドネシア・シンガポール・フィリピン・マレーシアの5か国で結成されました。'},
+    {id:'asean-later',type:'organization',prompt:'原加盟5か国の後に加わった5か国（東ティモールを除く）をすべて答えよう。',answer:'ブルネイ・ベトナム・ラオス・ミャンマー・カンボジア',acceptAll:['ブルネイ','ベトナム','ラオス','ミャンマー','カンボジア'],choices:['ブルネイ・ベトナム・ラオス・ミャンマー・カンボジア','タイ・インドネシア・シンガポール・フィリピン・マレーシア','日本・韓国・中国・台湾・香港','インド・パキスタン・バングラデシュ・ネパール・スリランカ'],explain:'その後、ブルネイ・ベトナム・ラオス・ミャンマー・カンボジアが加盟しました。'},
+    {id:'asean-2025-country',type:'country',prompt:'2025年10月にASEANへ加盟した国は？',answer:'東ティモール',aliases:['ティモールレステ'],explain:'2025年10月、東ティモールがASEANに加盟しました。'},
+    {id:'asean-2025-date',type:'year',prompt:'東ティモールがASEANに加盟したのはいつ？',answer:'2025年10月',aliases:['2025年10月加盟'],explain:'プリントでは「2025年10月」と整理されています。'},
+    {id:'spratly-name',type:'organization',prompt:'南シナ海で領有権問題が起きている島々は？',answer:'南沙群島（スプラトリー諸島）',aliases:['南沙群島','スプラトリー諸島','スプラトリー群島'],choices:['南沙群島（スプラトリー諸島）','千島列島','西沙諸島だけ','モルディブ諸島'],explain:'南シナ海の南沙群島（スプラトリー諸島）をめぐる領土問題です。'},
+    {id:'spratly-sea',type:'organization',prompt:'南沙群島問題が起きている海は？',answer:'南シナ海',aliases:[],choices:['南シナ海','東シナ海','日本海','アラビア海'],explain:'南沙群島は南シナ海にあります。'},
+    {id:'spratly-claimants',type:'organization',prompt:'南沙群島の領有権を主張する6つの国・地域をすべて答えよう。',answer:'中国・台湾・ベトナム・マレーシア・フィリピン・ブルネイ',acceptAll:['中国','台湾','ベトナム','マレーシア','フィリピン','ブルネイ'],choices:['中国・台湾・ベトナム・マレーシア・フィリピン・ブルネイ','中国・日本・韓国・北朝鮮・ロシア・台湾','ベトナム・ラオス・カンボジア・タイ・ミャンマー・インド','インドネシア・シンガポール・東ティモール・タイ・ラオス・日本'],explain:'中国、台湾、ベトナム、マレーシア、フィリピン、ブルネイが領有権を主張しています。'},
+    {id:'spratly-route',type:'organization',prompt:'南シナ海が重要なのは、海上交通の何だから？',answer:'要衝',aliases:['重要地点','要所'],choices:['要衝','終点','寒流域','内海'],explain:'南シナ海は海上交通の要衝です。'},
+    {id:'spratly-fishing',type:'product',prompt:'南沙群島周辺に豊富な水産資源は？',answer:'好漁場',aliases:['漁場','豊かな漁場'],choices:['好漁場','氷河','牧草地','森林'],'explain':'南沙群島周辺は好漁場です。'},
+    {id:'spratly-resources',type:'product',prompt:'南沙群島周辺に豊富な鉱産資源2つは？',answer:'石油・天然ガス',acceptAll:['石油','天然ガス'],choices:['石油・天然ガス','石炭・鉄鉱石','金・銀','ボーキサイト・銅'],'explain':'周辺には石油・天然ガスなどの鉱産資源が豊富です。'},
+    {id:'nies-name',type:'organization',prompt:'20世紀後半から急速に工業化した国・地域の呼び名は？',answer:'アジアNIES',aliases:['NIES','アジアニーズ'],explain:'アジアNIESは20世紀後半から急速に工業化した国・地域です。'},
+    {id:'nies-time',type:'year',prompt:'アジアNIESが急速に工業化したのはいつごろから？',answer:'20世紀後半',aliases:['20世紀の後半'],explain:'アジアNIESは20世紀後半から急速に工業化しました。'},
+    {id:'nies-members',type:'organization',prompt:'アジアNIESの4つの国・地域をすべて答えよう。',answer:'シンガポール・韓国・台湾・香港',acceptAll:['シンガポール','韓国','台湾','香港'],choices:['シンガポール・韓国・台湾・香港','タイ・マレーシア・インドネシア・フィリピン','中国・日本・インド・ベトナム','ラオス・カンボジア・ミャンマー・ブルネイ'],explain:'アジアNIESはシンガポール、韓国、台湾、香港です。'}
+  ];
+  regional.forEach(q=>add({...q,cat:'region'}));
+
+  const extraOptions = {
+    '中継貿易':['中継貿易','加工貿易','三角貿易','保護貿易'],
+    '工業化':['工業化','砂漠化','遊牧化','鎖国'],
+    'アジアNIES':['アジアNIES','ASEAN','EU','OPEC'],
+    '東南アジア諸国連合':['東南アジア諸国連合','アジア太平洋経済協力','南アジア地域協力連合','ヨーロッパ連合'],
+    '社会主義勢力':['社会主義勢力','植民地主義勢力','遊牧勢力','宗教勢力'],
+    '熱帯林':['熱帯林','タイガ','硬葉樹林','ステップ'],
+    'プランテーション農園':['プランテーション農園','オアシス農業','酪農地帯','焼畑のみ'],
+    '軍事政権':['軍事政権','議院内閣制','絶対王政','直接民主制'],
+    '開発独裁':['開発独裁','ドイモイ政策','ブミプトラ政策','ルックイースト政策'],
+    'イスラム教':['イスラム教','キリスト教','上座部仏教','大乗仏教'],
+    '「多様性の中の統一」':['「多様性の中の統一」','ブミプトラ政策','ドイモイ政策','ルックイースト政策'],
+    '緩衝国':['緩衝国','宗主国','委任統治領','保護領'],
+    'ヌサンタラ':['ヌサンタラ','ヤンゴン','マニラ','ディリ'],
+    'モロ族':['モロ族','カレン族','華僑','タミル人']
+  };
+  questions.forEach(q=>{ if(!q.choices && extraOptions[q.answer]) q.choices=extraOptions[q.answer]; });
+
+  const els = Object.fromEntries([
+    'startScreen','quizScreen','resultScreen','rangeSelect','startBtn','weakBtn','weakCount','resumeBtn','questionCountNote','homeBtn',
+    'progressText','progressBar','scoreText','rangeText','categoryText','modeText','questionText','answerArea','feedback','revealBtn','nextBtn',
+    'resultIcon','resultTitle','finalScore','resultSub','breakdown','retryMissedBtn','sameAgainBtn','backHomeBtn'
+  ].map(id=>[id,document.getElementById(id)]));
+
+  let selectedMode='choice', selectedOrder='random';
+  let queue=[], index=0, score=0, currentMissed=[], answeredFirstTry=true, attempts=0, locked=false, activeRange='all';
+  const STORE={weak:'sea-geo-weak-v1',best:'sea-geo-best-v1',session:'sea-geo-session-v1'};
+  const loadJSON=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+  const saveJSON=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+  const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const unique=arr=>[...new Set(arr)];
+  function normalize(s){return String(s??'').normalize('NFKC').toLowerCase().replace(/[\s　・･,，、。．.／/()（）「」『』【】\[\]→⇒:：\-ー]/g,'')}
+  function isCorrect(q,input){
+    const n=normalize(input);
+    if(q.acceptAll) return q.acceptAll.every(token=>n.includes(normalize(token)));
+    return [q.answer,...(q.aliases||[])].some(a=>normalize(a)===n);
+  }
+  function showScreen(name){['startScreen','quizScreen','resultScreen'].forEach(x=>els[x].classList.toggle('active',x===name));window.scrollTo({top:0,behavior:'smooth'})}
+  function rangeQuestions(range){return range==='all'?[...questions]:questions.filter(q=>q.cat===range)}
+  function getWeak(){return loadJSON(STORE.weak,[]).filter(id=>questions.some(q=>q.id===id))}
+  function updateHome(){
+    const n=rangeQuestions(els.rangeSelect.value).length;
+    els.questionCountNote.textContent=`この範囲は全${n}問。途中経過はこの端末に自動保存されます。`;
+    const weak=getWeak();els.weakCount.textContent=weak.length;els.weakBtn.disabled=weak.length===0;els.weakBtn.style.opacity=weak.length?1:.55;
+    const session=loadJSON(STORE.session,null);els.resumeBtn.classList.toggle('show',!!(session&&session.ids&&session.pos<session.ids.length));
+  }
+  document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+    selectedMode=btn.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b===btn));
+  }));
+  document.querySelectorAll('[data-order]').forEach(btn=>btn.addEventListener('click',()=>{
+    selectedOrder=btn.dataset.order;document.querySelectorAll('[data-order]').forEach(b=>b.classList.toggle('selected',b===btn));
+  }));
+  els.rangeSelect.addEventListener('change',updateHome);
+  els.startBtn.addEventListener('click',()=>startQuiz(rangeQuestions(els.rangeSelect.value),els.rangeSelect.value));
+  els.weakBtn.addEventListener('click',()=>{const ids=getWeak();startQuiz(ids.map(id=>questions.find(q=>q.id===id)).filter(Boolean),'weak')});
+  els.resumeBtn.addEventListener('click',resumeSession);
+  els.homeBtn.addEventListener('click',()=>{showScreen('startScreen');updateHome()});
+  els.backHomeBtn.addEventListener('click',()=>{showScreen('startScreen');updateHome()});
+  els.nextBtn.addEventListener('click',nextQuestion);
+  els.revealBtn.addEventListener('click',revealAnswer);
+  els.sameAgainBtn.addEventListener('click',()=>startQuiz(rangeQuestions(activeRange==='weak'?'all':activeRange),activeRange==='weak'?'all':activeRange));
+  els.retryMissedBtn.addEventListener('click',()=>startQuiz(currentMissed.map(id=>questions.find(q=>q.id===id)).filter(Boolean),'weak'));
+
+  function startQuiz(source,range,restored=null){
+    if(!source.length)return;
+    activeRange=range;
+    queue=restored?source:(selectedOrder==='random'?shuffle(source):[...source].sort((a,b)=>a.order-b.order));
+    index=restored?.pos||0; score=restored?.score||0; currentMissed=restored?.missed||[];
+    if(restored){selectedMode=restored.mode||selectedMode;activeRange=restored.range||range}
+    showScreen('quizScreen');renderQuestion();
+  }
+  function resumeSession(){
+    const s=loadJSON(STORE.session,null);if(!s)return;
+    const qs=s.ids.map(id=>questions.find(q=>q.id===id)).filter(Boolean);
+    if(!qs.length)return;
+    startQuiz(qs,s.range||'all',{...s,pos:Math.min(s.pos,qs.length-1)});
+  }
+  function saveSession(){saveJSON(STORE.session,{ids:queue.map(q=>q.id),pos:index,score,missed:currentMissed,mode:selectedMode,range:activeRange})}
+  function choiceOptions(q){
+    if(q.choices)return shuffle(q.choices);
+    let pool=pools[q.type]||[];
+    const wrong=shuffle(unique(pool.filter(x=>normalize(x)!==normalize(q.answer)))).slice(0,3);
+    const fallback=['タイ','メコン川','コメ','1967年'].filter(x=>normalize(x)!==normalize(q.answer)&&!wrong.includes(x));
+    return shuffle([q.answer,...wrong,...fallback].slice(0,4));
+  }
+  function renderQuestion(){
+    if(index>=queue.length){finishQuiz();return}
+    answeredFirstTry=true;attempts=0;locked=false;
+    const q=queue[index];
+    els.progressText.textContent=`${index+1} / ${queue.length}`;
+    els.progressBar.style.width=`${(index/queue.length)*100}%`;
+    els.scoreText.textContent=score;
+    els.rangeText.textContent=activeRange==='all'?'全範囲':activeRange==='weak'?'苦手問題':CATEGORY_NAMES[activeRange];
+    els.categoryText.textContent=CATEGORY_NAMES[q.cat];
+    els.modeText.textContent=selectedMode==='choice'?'4択モード':'タイプ入力モード';
+    els.questionText.textContent=q.prompt;
+    els.feedback.className='feedback';els.feedback.innerHTML='';
+    els.nextBtn.classList.remove('show');els.revealBtn.classList.remove('show');
+    els.answerArea.innerHTML='';
+    if(selectedMode==='choice')renderChoices(q);else renderTyping(q);
+    saveSession();
+  }
+  function renderChoices(q){
+    const wrap=document.createElement('div');wrap.className='options';
+    choiceOptions(q).forEach(text=>{
+      const b=document.createElement('button');b.type='button';b.className='option';b.textContent=text;
+      b.addEventListener('click',()=>handleChoice(q,text,b,wrap));wrap.appendChild(b);
+    });
+    els.answerArea.appendChild(wrap);
+  }
+  function renderTyping(q){
+    const wrap=document.createElement('div');wrap.className='typing-box';
+    const label=document.createElement('label');label.className='sr-only';label.htmlFor='answerInput';label.textContent='答え';
+    const input=document.createElement('input');input.id='answerInput';input.className='answer-input';input.autocomplete='off';input.placeholder=q.acceptAll?'順番は自由。すべて入力':'答えを入力';
+    const submit=document.createElement('button');submit.type='button';submit.className='primary';submit.textContent='答える';
+    const go=()=>handleTyping(q,input,submit);submit.addEventListener('click',go);input.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    wrap.append(label,input,submit);els.answerArea.appendChild(wrap);setTimeout(()=>input.focus(),50);
+  }
+  function markWeak(q,weak){
+    let ids=getWeak();
+    if(weak){if(!ids.includes(q.id))ids.push(q.id)}else ids=ids.filter(id=>id!==q.id);
+    saveJSON(STORE.weak,ids);
+  }
+  function showFeedback(q,good,headline){
+    els.feedback.className=`feedback show ${good?'good':'bad'}`;
+    els.feedback.innerHTML=`<div class="answer-line">${headline}</div><div>${q.explain||`答え：${q.answer}`}</div>`;
+  }
+  function recordMiss(q){answeredFirstTry=false;if(!currentMissed.includes(q.id))currentMissed.push(q.id);markWeak(q,true)}
+  function handleChoice(q,text,button,wrap){
+    if(locked)return;locked=true;
+    const good=normalize(text)===normalize(q.answer);
+    [...wrap.children].forEach(b=>{b.disabled=true;if(normalize(b.textContent)===normalize(q.answer))b.classList.add('correct')});
+    if(good){score++;markWeak(q,false);showFeedback(q,true,`正解！ ${q.answer}`)}else{button.classList.add('wrong');recordMiss(q);showFeedback(q,false,`正解は「${q.answer}」`)}
+    els.scoreText.textContent=score;els.nextBtn.classList.add('show');saveSession();
+  }
+  function handleTyping(q,input,submit){
+    if(locked||!input.value.trim())return;
+    attempts++;
+    if(isCorrect(q,input.value)){
+      locked=true;input.disabled=true;submit.disabled=true;
+      if(answeredFirstTry){score++;markWeak(q,false)}
+      showFeedback(q,true,attempts===1?`正解！ ${q.answer}`:`できた！ 正解は「${q.answer}」`);
+      els.scoreText.textContent=score;els.nextBtn.classList.add('show');els.revealBtn.classList.remove('show');saveSession();
+    }else{
+      recordMiss(q);input.select();
+      els.feedback.className='feedback show bad';
+      els.feedback.innerHTML=attempts===1
+        ? '<div class="answer-line">おしい！ もう一度考えてみよう。</div><div>表記を確かめながら、もう一度入力できます。</div>'
+        : '<div class="answer-line">もう一度挑戦してみよう。</div><div>わからなければ「答えを見る」で確認できます。</div>';
+      els.revealBtn.classList.add('show');saveSession();
+    }
+  }
+  function revealAnswer(){
+    const q=queue[index];locked=true;recordMiss(q);
+    const input=document.getElementById('answerInput');if(input)input.disabled=true;
+    els.answerArea.querySelectorAll('button').forEach(b=>b.disabled=true);
+    showFeedback(q,false,`答えは「${q.answer}」`);els.revealBtn.classList.remove('show');els.nextBtn.classList.add('show');saveSession();
+  }
+  function nextQuestion(){index++;renderQuestion()}
+  function finishQuiz(){
+    localStorage.removeItem(STORE.session);showScreen('resultScreen');
+    const total=queue.length,pct=Math.round((score/total)*100);els.progressBar.style.width='100%';
+    els.finalScore.textContent=`${pct}%`;els.resultSub.textContent=`${total}問中 ${score}問を一発正解。苦手問題は ${currentMissed.length}問です。`;
+    if(pct>=90){els.resultIcon.textContent='🏆';els.resultTitle.textContent='東南アジアマスター！';confetti()}
+    else if(pct>=70){els.resultIcon.textContent='🎉';els.resultTitle.textContent='かなり仕上がってきた！'}
+    else{els.resultIcon.textContent='🌱';els.resultTitle.textContent='ここから伸びる！'}
+    const cats=Object.keys(CATEGORY_NAMES);els.breakdown.innerHTML='';
+    cats.forEach(cat=>{const qs=queue.filter(q=>q.cat===cat);if(!qs.length)return;const missed=qs.filter(q=>currentMissed.includes(q.id)).length;const d=document.createElement('div');d.className='break-item';d.innerHTML=`<b>${qs.length-missed}/${qs.length}</b><span>${CATEGORY_NAMES[cat]}</span>`;els.breakdown.appendChild(d)});
+    els.retryMissedBtn.disabled=currentMissed.length===0;els.retryMissedBtn.style.opacity=currentMissed.length?1:.5;
+    const best=loadJSON(STORE.best,{});best[activeRange]=Math.max(best[activeRange]||0,pct);saveJSON(STORE.best,best);updateHome();
+  }
+  function confetti(){
+    const colors=['#ffd166','#06a88d','#e05260','#2f80ed','#f28c4b'];
+    for(let i=0;i<55;i++){const s=document.createElement('span');s.className='confetti';s.style.left=`${Math.random()*100}vw`;s.style.background=colors[i%colors.length];s.style.animationDelay=`${Math.random()*.8}s`;s.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}
+  }
+
+  updateHome();
+})();
+</script>
+</body>
+</html>
